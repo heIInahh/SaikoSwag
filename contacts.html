@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#09090d" name="theme-color"/>
+<meta content="Свяжитесь с командой Saikō Swag или посетите шоурум в Алматы" name="description"/><title>Контакты — Saikō Swag</title><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Общие стили сайта -->
+<link href="common.css" rel="stylesheet"/>
+<!-- Стили текущей страницы -->
+<link href="contacts.css" rel="stylesheet"/>
+<script defer src="js/common.js"></script><script defer src="js/contacts.js"></script><link href="interactions.css" rel="stylesheet"/></head>
+<body>
+<!-- Шапка с логотипом и навигацией -->
+<header class="site-header">
+<div class="bar"><a aria-label="Saikō Swag — главная" class="logo" href="index.html"><span aria-hidden="true" class="logo-s">S</span><span aria-hidden="true" class="logo-words"><span>aikō</span><span>wag</span></span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню" class="burger" type="button"><b></b><b></b></button>
+<nav aria-label="Основная навигация" id="site-nav"><a class="" href="index.html">Главная</a><a class="" href="catalog.html">Каталог</a><a class="" href="about.html">О бренде</a><a aria-current="page" class="current" href="contacts.html">Контакты</a></nav><button aria-label="Переключить тему" class="theme-toggle" type="button">☀</button>
+</div>
+</header>
+<!-- Основное содержимое текущей страницы. -->
+<main>
+<div class="wrap page contact">
+<section class="contact-head">
+<div>
+<p class="eyebrow"><i></i> Мы на связи каждый день</p>
+<h1>Давай<br/><em>поговорим</em></h1>
+</div>
+<p>Вопрос о размере, заказе или просто хочется поздороваться? Напиши — наша команда ответит</p>
+</section>
+<section aria-label="Способы связи" class="contact-grid">
+<div class="contact-options">
+<article class="highlight"><small>01 / EMAIL</small>
+<h2>Есть вопрос<br/>по заказу?</h2>
+<p class="contact-data">hello@saikoswag.store</p>
+</article>
+<article><small>02 / PHONE</small>
+<h2>Позвони нам</h2>
+<p class="contact-data">+11111111</p>
+<p>Ежедневно, 10:00–19:00</p>
+</article>
+<article><small>03 / SHOWROOM</small>
+<h2>Загляни в гости</h2>
+<p>ул. Ниоткуда, 00<br/>Подъезд 0, этаж 404</p>
+</article>
+</div>
+</section>
+<section class="message-section"><div><p class="eyebrow">Напиши нам / 04</p><h2>Твой <em>вопрос</em></h2><p class="muted">Оставь контакты и расскажи, чем помочь.</p></div><form id="contact-form" novalidate=""><label for="name">Имя</label><input aria-describedby="name-error" id="name" name="name" placeholder="Твоё имя" required=""/><small class="field-error" id="name-error"></small><label for="email">Email</label><input aria-describedby="email-error" id="email" name="email" placeholder="name@mail.kz" required="" type="email"/><small class="field-error" id="email-error"></small><label for="topic">Тема обращения</label><select aria-describedby="topic-error" id="topic" name="topic" required=""><option value="">Выбери тему</option><option>Размер и посадка</option><option>Заказ и доставка</option><option>Посещение шоурума</option><option>Другое</option></select><small class="field-error" id="topic-error"></small><label for="message">Сообщение</label><textarea aria-describedby="message-error" id="message" maxlength="300" name="message" placeholder="Минимум 10 символов" required="" rows="5"></textarea><small class="field-error" id="message-error"></small><button class="button" type="submit">Отправить вопрос →</button><p id="form-status" role="status"></p></form></section><section class="visit">
+<div>
+<p class="eyebrow">Место встречи</p>
+<h2>До скорой <em>встречи</em></h2>
+</div>
+<p><small>ШОУРУМ</small><br/>Пн — Вс<br/>11:00 — 20:00</p>
+</section>
+</div>
+</main>
+<!-- Подвал: навигация, контакты и соцсети -->
+<footer>
+<div class="foot wrap">
+<div><a aria-label="Saikō Swag — главная" class="logo" href="index.html"><span aria-hidden="true" class="logo-s">S</span><span aria-hidden="true" class="logo-words"><span>aikō</span><span>wag</span></span></a>
+<p>Городская одежда<br/>с характером и смыслом</p>
+</div>
+<div>
+<h2>Навигация</h2><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="about.html">О бренде</a><a href="contacts.html">Контакты</a>
+</div>
+<div>
+<h2>Контакты</h2><span>hello@saikoswag.store</span><span>+11111111</span><span>ул. Ниоткуда, 00</span>
+</div>
+<div>
+<h2>Социальные сети</h2><a href="https://www.instagram.com/" rel="noreferrer" target="_blank">Instagram
+                    ↗</a><a href="https://www.tiktok.com/" rel="noreferrer" target="_blank">TikTok ↗</a><a href="https://t.me/" rel="noreferrer" target="_blank">Telegram ↗</a>
+</div>
+</div>
+</footer>
+</body>
+</html>

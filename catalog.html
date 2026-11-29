@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#09090d" name="theme-color"/>
+<meta content="Откройте коллекцию Saikō Swag: верхняя одежда, базовые вещи и аксессуары" name="description"/><title>Каталог — Saikō Swag</title><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Общие стили сайта -->
+<link href="common.css" rel="stylesheet"/>
+<!-- Стили текущей страницы -->
+<link href="catalog.css" rel="stylesheet"/>
+<script defer src="js/common.js"></script><script defer src="js/data.js"></script><script defer src="js/catalog.js"></script><link href="interactions.css" rel="stylesheet"/></head>
+<body>
+<!-- Шапка с логотипом и навигацией -->
+<header class="site-header">
+<div class="bar"><a aria-label="Saikō Swag — главная" class="logo" href="index.html"><span aria-hidden="true" class="logo-s">S</span><span aria-hidden="true" class="logo-words"><span>aikō</span><span>wag</span></span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню" class="burger" type="button"><b></b><b></b></button>
+<nav aria-label="Основная навигация" id="site-nav"><a class="" href="index.html">Главная</a><a aria-current="page" class="current" href="catalog.html">Каталог</a><a class="" href="about.html">О бренде</a><a class="" href="contacts.html">Контакты</a></nav><button aria-label="Переключить тему" class="theme-toggle" type="button">☀</button>
+</div>
+</header>
+<!-- Основное содержимое текущей страницы. -->
+<main>
+<div class="wrap page catalog">
+<section class="catalog-head">
+<div>
+<p class="eyebrow"><i></i> Коллекция 07 / 2026</p>
+<h1>Собери свой<br/><em>слой</em></h1>
+</div>
+<p>Продуманные формы, фактурные ткани и оттенки, которые легко смешиваются между собой</p><strong class="count"><span id="total-count">9</span><small>вещей<br/>в коллекции</small></strong>
+</section>
+<section class="products" id="collection">
+<div class="product-head">
+<h2>Коллекция <em>/ 07</em></h2>
+</div>
+<div class="catalog-tools"><label>Поиск<input id="search" placeholder="Название или цвет" type="search"/></label><label>Категория<select id="category"><option value="all">Все вещи</option><option>Верхняя одежда</option><option>Футболки</option><option>Брюки</option><option>Аксессуары</option></select></label><label>Сортировка<select id="sort"><option value="default">По коллекции</option><option value="price-up">Цена ↑</option><option value="price-down">Цена ↓</option><option value="name-up">Название А–Я</option><option value="name-down">Название Я–А</option></select></label></div><p class="catalog-status" id="catalog-status" role="status">Загрузка…</p><div class="product-grid" id="product-grid"></div>
+</section>
+<section class="catalog-cta"><span>DROP / 07</span>
+<div>
+<p class="eyebrow">Сомневаешься с размером?</p>
+<h2>Подберём посадку<br/><em>под тебя</em></h2>
+</div>
+</section>
+</div>
+<dialog class="product-modal" id="product-modal"><button aria-label="Закрыть" class="modal-close" type="button">×</button><img alt="" id="modal-image"/><h2 id="modal-name"></h2><p id="modal-description"></p><strong id="modal-price"></strong><a class="button" href="contacts.html">Узнать о заказе</a></dialog></main>
+<!-- Подвал: навигация, контакты и соцсети -->
+<footer>
+<div class="foot wrap">
+<div><a aria-label="Saikō Swag — главная" class="logo" href="index.html"><span aria-hidden="true" class="logo-s">S</span><span aria-hidden="true" class="logo-words"><span>aikō</span><span>wag</span></span></a>
+<p>Городская одежда<br/>с характером и смыслом</p>
+</div>
+<div>
+<h2>Навигация</h2><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="about.html">О бренде</a><a href="contacts.html">Контакты</a>
+</div>
+<div>
+<h2>Контакты</h2><span>hello@saikoswag.store</span><span>+11111111</span><span>ул. Ниоткуда, 00</span>
+</div>
+<div>
+<h2>Социальные сети</h2><a href="https://www.instagram.com/" rel="noreferrer" target="_blank">Instagram
+                    ↗</a><a href="https://www.tiktok.com/" rel="noreferrer" target="_blank">TikTok ↗</a><a href="https://t.me/" rel="noreferrer" target="_blank">Telegram ↗</a>
+</div>
+</div>
+</footer>
+</body>
+</html>

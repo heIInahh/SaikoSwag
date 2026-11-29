@@ -1,0 +1,33 @@
+/* Midterm 2 controls, matching the original streetwear style. */
+body.light-theme { --bg:#f7f5fa; --panel:#fff; --line:#dcd5e5; --text:#201827; --muted:#62596c; --accent:#8526c4; color-scheme:light; }
+body { color-scheme:dark; }
+button,input,select,textarea { font:inherit; }
+button { cursor:pointer; }
+.burger,.theme-toggle { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; flex-shrink:0; }
+.burger b { background:var(--text); }
+.theme-toggle { width:40px; height:40px; font-size:1.35rem; }
+.theme-toggle:hover,.burger:hover { border-color:var(--accent); }
+@media(max-width:767px) { .bar { gap:10px; } .bar .logo { margin-right:auto; } nav.open { display:flex; } }
+.catalog-tools { display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px; margin-bottom:12px; }
+.catalog-tools label,.message-section label { display:grid; gap:5px; color:var(--muted); font-size:.8rem; }
+input,select,textarea { width:100%; min-width:0; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:11px 12px; }
+input:focus,select:focus,textarea:focus { outline:2px solid var(--accent); outline-offset:1px; }
+.catalog-status { color:var(--muted); font-size:.85rem; margin:0 0 18px; }
+.product-img { width:100%; padding:0; border:1px solid var(--line); text-align:left; }
+.product-img img { transition:transform .25s; }
+.product-img:hover img { transform:scale(1.04); }
+.product-modal { position:fixed; inset:0; margin:auto; width:min(90vw,440px); max-height:90vh; overflow:auto; padding:22px; border:1px solid var(--line); border-radius:14px; color:var(--text); background:var(--panel); }
+.product-modal::backdrop { background:#000a; }
+.product-modal img { height:260px; border-radius:8px; margin-bottom:15px; }
+.product-modal p { color:var(--muted); margin:8px 0; }
+.product-modal strong { display:block; margin-bottom:15px; color:var(--accent); }
+.modal-close { position:absolute; right:28px; top:28px; width:36px; height:36px; border:1px solid var(--line); border-radius:50%; background:var(--bg); color:var(--text); font-size:23px; }
+.message-section { display:grid; grid-template-columns:1fr 1.2fr; gap:32px; padding:28px; margin-bottom:40px; border:1px solid var(--line); background:var(--panel); border-radius:12px; }
+.message-section form { display:grid; gap:8px; min-width:0; }
+.message-section textarea { resize:vertical; }
+.field-error { color:#e66d86; min-height:0; font-size:.78rem; }
+.light-theme .field-error { color:#b51c48; }
+[aria-invalid="true"] { border-color:#e66d86; }
+#form-status { color:var(--accent); font-size:.85rem; }
+.message-section .button { border:0; justify-self:start; }
+@media(max-width:767px) { .catalog-tools,.message-section { grid-template-columns:1fr; } .message-section { padding:18px; gap:20px; } .product-img { height:200px; } }
