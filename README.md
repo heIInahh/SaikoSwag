@@ -6,12 +6,12 @@ Original streetwear website with vanilla JavaScript. Open `index.html` or serve 
 
 | Owner | Feature | Page | Script |
 |---|---|---|---|
-| Aitbek Ruslan | R1 Burger menu | All | common.js |
-| Aitbek Ruslan | Extra: product modal | Catalog | catalog.js |
-| Sagatbek Miras| R3 Cards from data, search and filter | Catalog | data.js / catalog.js |
-| Sagatbek Miras | Extra: sorting | Catalog | catalog.js |
-| Adambol Adal | R2 Persistent theme | All | common.js |
-| Adambol Adal | R4 Form validation | Contacts | contacts.js |
+| Ruslan | R1 Burger menu | All | common.js |
+| Ruslan | Extra: product modal | Catalog | catalog.js |
+| Miras | R3 Cards from data, search and filter | Catalog | data.js / catalog.js |
+| Miras | Extra: sorting | Catalog | catalog.js |
+| Adal | R2 Persistent theme | All | common.js |
+| Adal | R4 Form validation | Contacts | contacts.js |
 
 Bonus: `fetch` with `async/await` loads `data/items.json`, with loading/error states and an offline copy in `data.js`.
 
