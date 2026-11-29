@@ -21,5 +21,3 @@ The supplied contact page had no form, so a demo contact form was added. Two sam
 
 Before submission: use the original GitHub repository, assign the actual owners, each member makes at least three genuine JS commits, update GitHub Pages, and verify lecturer feedback.
 
-## GitHub Pages
-Upload the contents of this folder, including `js/`, `data/` and `.nojekyll`, to the publishing branch. In Settings → Pages select the branch and `/ (root)`. Open the published Pages URL, not the HTML file preview on github.com. The theme button cycles Dark → Light → Vice City → Dark. The catalog uses relative paths and keeps a local data fallback.
