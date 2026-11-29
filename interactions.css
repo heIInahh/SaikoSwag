@@ -31,3 +31,27 @@ input:focus,select:focus,textarea:focus { outline:2px solid var(--accent); outli
 #form-status { color:var(--accent); font-size:.85rem; }
 .message-section .button { border:0; justify-self:start; }
 @media(max-width:767px) { .catalog-tools,.message-section { grid-template-columns:1fr; } .message-section { padding:18px; gap:20px; } .product-img { height:200px; } }
+
+/* Vice City: a sunset-inspired third theme, with no external assets. */
+.theme-toggle { width:auto; min-width:56px; padding:0 10px; font-size:.75rem; font-weight:700; white-space:nowrap; }
+.light-theme .button-ghost { color:var(--accent); }
+body.vice-theme {
+  --bg:#210f35; --panel:#321a48; --line:#66385f; --text:#fff1e7;
+  --muted:#e5bad8; --accent:#ff91be;
+  background:radial-gradient(ellipse at 90% 0%,#783555 0%,transparent 48%),radial-gradient(ellipse at 0% 50%,#24385c 0%,transparent 55%),#210f35;
+  background-attachment:fixed;
+}
+.vice-theme .site-header { background:#210f35ee; border-bottom:1px solid #ff91be66; backdrop-filter:blur(14px); }
+.vice-theme .logo-s,.vice-theme h1 em,.vice-theme .manifesto h2 em {
+  background:linear-gradient(120deg,#ffe09a,#ff89a8 50%,#b79aff); color:transparent; background-clip:text;
+}
+.vice-theme .button:not(.button-ghost) { background:linear-gradient(110deg,#ffd18a,#ff8cba); color:#281133; border-color:transparent; box-shadow:0 5px 24px #ff78b332; }
+.vice-theme .button-ghost { color:#ffe0f0; }
+.vice-theme .theme-toggle { background:linear-gradient(120deg,#ffd18a,#ff8cba); color:#281133; border-color:transparent; }
+.vice-theme .hero-photo { position:relative; border:1px solid #ff91be80; border-radius:12px; box-shadow:0 12px 50px #ff78b326; }
+.vice-theme .hero-photo::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(145deg,#ffb66b33,transparent 45%,#b44dff33); }
+.vice-theme .manifesto,.vice-theme .catalog-cta { background:linear-gradient(120deg,#482053,#663453 60%,#344768); }
+.vice-theme .product-img,.vice-theme .cat-image { border-radius:10px; border:1px solid #ff91be55; overflow:hidden; }
+.vice-theme .product-img:hover { border-color:#ffd18a; }
+.vice-theme nav a.current { background:#66385f; }
+@media(max-width:767px) { .theme-toggle { min-width:52px; } }
