@@ -50,6 +50,16 @@ function renderCards() {
 search.addEventListener('input', renderCards);
 category.addEventListener('change', renderCards);
 sort.addEventListener('change', renderCards);
+const resetButton = element('button', '', 'Сбросить фильтры');
+resetButton.type = 'button';
+sort.insertAdjacentElement('afterend', resetButton);
+
+resetButton.addEventListener('click', () => {
+  search.value = '';
+  category.value = 'all';
+  sort.selectedIndex = 0;
+  renderCards();
+});
 // Extra: product details modal, close by button, backdrop or Escape.
 function openProduct(item, image) {
   const photo = document.querySelector('#modal-image'); photo.src = image; photo.alt = item.name;
