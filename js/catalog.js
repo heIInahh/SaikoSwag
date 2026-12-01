@@ -11,6 +11,8 @@ function element(tag, className, value) {
   if (className) node.className = className;
   if (value) node.textContent = value;
   return node;
+}function normalizeSearch(text) {
+  return text.trim().toLowerCase().replaceAll('ё', 'е');
 }
 // R3: create product cards from data and filter by text/category.
 function renderCards() {
