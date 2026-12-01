@@ -11,13 +11,19 @@ function element(tag, className, value) {
   if (className) node.className = className;
   if (value) node.textContent = value;
   return node;
-}function normalizeSearch(text) {
-  return text.trim().toLowerCase().replaceAll('ё', 'е');
 }
 // R3: create product cards from data and filter by text/category.
+function normalizeSearch(text) {
+  return text.trim().toLowerCase().replaceAll('ё', 'е');
+}
 function renderCards() {
-  const query = search.value.trim().toLowerCase();
-  const filtered = products.filter(item => (category.value === 'all' || item.category === category.value) && (item.name + ' ' + item.description).toLowerCase().includes(query));
+  const query = normalizeSearch(search.value);
+  const filtered = products.filter(item => {
+  const matchesCategory =
+    category.value === 'all' || item.category === category.value;
+  const searchableText = normalizeSearch(`${item.name} ${item.description}`);
+  return matchesCategory && searchableText.includes(query);
+});
   // Extra: sort the filtered products in either direction.
   if (sort.value === 'price-up') filtered.sort((a, b) => a.price - b.price);
   if (sort.value === 'price-down') filtered.sort((a, b) => b.price - a.price);
