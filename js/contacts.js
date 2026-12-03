@@ -26,3 +26,9 @@ form.addEventListener('submit', event => {
   formStatus.textContent = 'Готово! Форма успешно проверена. Это демонстрация, сообщение не отправлено.';
   form.reset();
 });
+// Clear a field's error as soon as the visitor edits it, and hide the old success message.
+form.addEventListener('input', event => {
+  const field = event.target;
+  if (field.getAttribute('aria-invalid') === 'true') showError(field, '');
+  formStatus.textContent = '';
+});
