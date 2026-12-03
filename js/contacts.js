@@ -12,7 +12,7 @@ function validateForm() {
   const topic = form.elements.topic;
   const message = form.elements.message;
   const checks = [
-    showError(name, name.value.trim() ? '' : 'Введи имя.'),
+    showError(name, name.value.trim().length >= 2 ? '' : 'Введи имя (минимум 2 символа).'),
     showError(email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? '' : 'Введи email в формате name@mail.kz.'),
     showError(topic, topic.value ? '' : 'Выбери тему обращения о магазине.'),
     showError(message, message.value.trim().length >= 10 ? '' : 'Опиши вопрос о заказе или товаре (минимум 10 символов).')
