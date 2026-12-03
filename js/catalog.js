@@ -42,9 +42,12 @@ function renderCards() {
     photo.append(img);
     photo.addEventListener('click', () => openProduct(item, img.getAttribute('src')));
     const line = element('div', 'product-line');
-    const info = element('div'); info.append(element('h3', '', item.name), element('p', '', item.description));
-    line.append(info, element('b', '', formatPrice(item.price)));
-    card.append(photo, line); grid.append(card);
+    const info = element('div');
+info.append(
+  element('h3', '', item.name),
+  element('p', '', item.category),
+  element('p', '', item.description)
+);
   });
 }
 search.addEventListener('input', renderCards);
