@@ -32,3 +32,14 @@ form.addEventListener('input', event => {
   if (field.getAttribute('aria-invalid') === 'true') showError(field, '');
   formStatus.textContent = '';
 });
+// Character counter: shows "35 / 500" under the message field and limits the length.
+const messageField = form.elements.message;
+const messageCounter = document.createElement('small');
+messageField.maxLength = 500;
+messageField.insertAdjacentElement('afterend', messageCounter);
+function updateCounter() {
+  messageCounter.textContent = messageField.value.length + ' / ' + messageField.maxLength;
+}
+messageField.addEventListener('input', updateCounter);
+form.addEventListener('reset', () => setTimeout(updateCounter, 0));
+updateCounter();
