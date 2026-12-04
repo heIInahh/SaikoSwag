@@ -4,6 +4,7 @@ const category = document.querySelector('#category');
 const sort = document.querySelector('#sort');
 const status = document.querySelector('#catalog-status');
 const modal = document.querySelector('#product-modal');
+let selectedProduct = null;
 let products = typeof items !== 'undefined' ? items : [];
 const formatPrice = price => price.toLocaleString('ru-RU') + ' ₸';
 function element(tag, className, value) {
@@ -13,17 +14,9 @@ function element(tag, className, value) {
   return node;
 }
 // R3: create product cards from data and filter by text/category.
-function normalizeSearch(text) {
-  return text.trim().toLowerCase().replaceAll('ё', 'е');
-}
 function renderCards() {
-  const query = normalizeSearch(search.value);
-  const filtered = products.filter(item => {
-  const matchesCategory =
-    category.value === 'all' || item.category === category.value;
-  const searchableText = normalizeSearch(`${item.name} ${item.description}`);
-  return matchesCategory && searchableText.includes(query);
-});
+  const query = search.value.trim().toLowerCase();
+  const filtered = products.filter(item => (category.value === 'all' || item.category === category.value) && (item.name + ' ' + item.description).toLowerCase().includes(query));
   // Extra: sort the filtered products in either direction.
   if (sort.value === 'price-up') filtered.sort((a, b) => a.price - b.price);
   if (sort.value === 'price-down') filtered.sort((a, b) => b.price - a.price);
@@ -44,30 +37,34 @@ function renderCards() {
     const line = element('div', 'product-line');
     const info = element('div'); info.append(element('h3', '', item.name), element('p', '', item.description));
     line.append(info, element('b', '', formatPrice(item.price)));
-    card.append(photo, line); grid.append(card);
+    const buy = element('button', 'button cart-add', 'В корзину');
+    buy.type = 'button';
+    buy.addEventListener('click', () => {
+      addToCart(item);
+      buy.textContent = 'Добавить ещё +';
+    });
+    card.append(photo, line, buy); grid.append(card);
   });
 }
 search.addEventListener('input', renderCards);
 category.addEventListener('change', renderCards);
 sort.addEventListener('change', renderCards);
-const resetButton = element('button', '', 'Сбросить фильтры');
-resetButton.type = 'button';
-sort.insertAdjacentElement('afterend', resetButton);
-
-resetButton.addEventListener('click', () => {
-  search.value = '';
-  category.value = 'all';
-  sort.selectedIndex = 0;
-  renderCards();
-});
 // Extra: product details modal, close by button, backdrop or Escape.
 function openProduct(item, image) {
+  selectedProduct = item;
+  document.querySelector('#modal-add-cart').textContent = 'В корзину';
   const photo = document.querySelector('#modal-image'); photo.src = image; photo.alt = item.name;
   document.querySelector('#modal-name').textContent = item.name;
   document.querySelector('#modal-description').textContent = item.description;
   document.querySelector('#modal-price').textContent = formatPrice(item.price);
   modal.showModal();
 }
+document.querySelector('#modal-add-cart').addEventListener('click', () => {
+  if (selectedProduct) {
+    addToCart(selectedProduct);
+    document.querySelector('#modal-add-cart').textContent = 'Добавить ещё +';
+  }
+});
 modal.querySelector('.modal-close').addEventListener('click', () => modal.close());
 modal.addEventListener('click', event => { if (event.target === modal) { const r = modal.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) modal.close(); } });
 // Bonus: fetch JSON on a web server, with a local fallback for file://.
