@@ -48,6 +48,12 @@ info.append(
   element('p', '', item.category),
   element('p', '', item.description)
 );
+
+line.append(info, element('b', '', formatPrice(item.price)));
+
+card.append(photo, line);
+grid.append(card);
+
   });
 }
 search.addEventListener('input', renderCards);
