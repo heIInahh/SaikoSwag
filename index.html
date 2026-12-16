@@ -14,38 +14,26 @@
 <link href="common.css" rel="stylesheet"/>
 <!-- Стили текущей страницы -->
 <link href="home.css" rel="stylesheet"/>
-<script defer src="./js/common.js"></script><script defer src="./js/cart.js"></script><link href="./interactions.css" rel="stylesheet"/><link href="./cart.css" rel="stylesheet"/></head>
-<body>
+<script defer="" src="./js/common.js?v=3"></script><script defer="" src="./js/cart.js?v=3"></script><link href="./interactions.css" rel="stylesheet"/><link href="./cart.css?v=2" rel="stylesheet"/><link href="./design.css?v=3" rel="stylesheet"/></head>
+<body id="top">
 <!-- Шапка с логотипом и навигацией -->
-<header class="site-header">
-<div class="bar"><a aria-label="Saikō Swag — главная" class="logo" href="index.html"><span aria-hidden="true" class="logo-s">S</span><span aria-hidden="true" class="logo-words"><span>aikō</span><span>wag</span></span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню" class="burger" type="button"><b></b><b></b></button>
-<nav aria-label="Основная навигация" id="site-nav"><a aria-current="page" class="current" href="index.html">Главная</a><a class="" href="catalog.html">Каталог</a><a class="" href="about.html">О бренде</a><a class="" href="contacts.html">Контакты</a></nav><button aria-label="Переключить тему" class="theme-toggle" type="button">Dark</button><button class="cart-toggle" type="button" aria-label="Корзина: 0 шт." aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l2.4 12h12.2L22 6H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span id="cart-count">0</span></button>
-</div>
+<header class="site-header"><div class="topline"><div class="wrap"><span><i></i> SAIKŌ SWAG / ALMATY, KZ</span><span>DROP 07 <b>·</b> STREETWEAR 2026</span></div></div>
+<div class="bar"><a aria-label="Saikō Swag — главная" class="logo" href="index.html"><span aria-hidden="true" class="logo-s">S</span><span aria-hidden="true" class="logo-words"><span>aikō</span><span>wag</span></span></a>
+<nav aria-label="Основная навигация" id="site-nav"><a aria-current="page" class="current" href="index.html">Главная</a><a class="" href="catalog.html">Каталог</a><a class="" href="about.html">О бренде</a><a class="" href="contacts.html">Контакты</a></nav>
+<div class="header-actions"><button aria-label="Переключить тему" class="theme-toggle" type="button">Dark</button><button aria-haspopup="dialog" aria-label="Корзина: 0 шт." class="cart-toggle" type="button"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="19"><path d="M3 3h2l2.4 12h12.2L22 6H6"></path><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle></svg><span id="cart-count">0</span></button><button aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню" class="burger" type="button"><b></b><b></b></button></div></div>
 </header>
 <!-- Основное содержимое текущей страницы. -->
 <main>
-<section class="hero">
-<div class="hero-copy">
-<p class="eyebrow"><i></i> Новая коллекция / осень–зима 2026</p>
-<h1>Одежда<br/>своего <em>ритма</em></h1>
-<p class="lead">Для ночных маршрутов, громких идей и дней, которые хочется прожить по-своему</p>
-<small class="note">— Сделано для движения</small>
-</div>
-<figure class="hero-photo"><img alt="Обложка коллекции Saikō Swag" src="hero-cover.png"/></figure>
+<section class="hero wrap">
+<div class="hero-copy"><p class="eyebrow"><i></i> DROP 07 — ОСЕНЬ / ЗИМА 2026</p><h1>Не вписывайся.<br/><em>Выделяйся.</em></h1><p class="lead">Уличная одежда для тех, кто задаёт собственный ритм. Свободные силуэты, выразительные детали и характер большого города.</p><div class="hero-actions"><a class="button" href="catalog.html">Смотреть коллекцию <span>↗</span></a><a class="button button-ghost" href="about.html">О бренде</a></div><div class="hero-stats"><div><strong>08</strong><small>вещей в дропе</small></div><div><strong>04</strong><small>категории</small></div><div><strong>KZ</strong><small>городской код</small></div></div></div>
+<figure class="hero-photo"><img alt="Арт-обложка Saikō Swag" fetchpriority="high" src="hero-cover.png"/><figcaption><span>SAIKŌ / VISUAL 07</span><b>OFF THE GRID.</b></figcaption><span class="hero-stamp">SS<br/>07</span></figure>
 </section>
-<section class="wrap categories">
-<div class="section-title">
-<div>
-<p class="eyebrow">Найди свой стиль</p>
-<h2>Городская <em>униформа</em></h2>
-</div>
-</div>
-<div class="cat-grid"><img alt="Верхняя одежда" class="cat-image" src="jacket.png"/><img alt="Футболки" class="cat-image" src="tshirt.png"/><img alt="Футболки на вешалках" class="cat-image" src="accessories.png"/></div>
+<div class="ticker"><div class="wrap"><span>STREET CULTURE</span><b>✳</b><span>NO UNIFORM</span><b>✳</b><span>MADE TO MOVE</span><b>✳</b><span>ALMATY / KZ</span></div></div>
+<section class="wrap categories"><div class="section-title"><div><p class="eyebrow"><i></i> 01 / ВЫБЕРИ СВОЙ СЛОЙ</p><h2>Городская <em>униформа.</em></h2></div><a class="text-link section-link" href="catalog.html">Весь каталог ↗</a></div>
+<div class="cat-grid"><a class="category-tile" href="catalog.html?category=Верхняя%20одежда"><img alt="Чёрная кожаная куртка" loading="lazy" src="jacket.png"/><span class="tile-index">01 / OUTERWEAR</span><div><h3>Верхняя одежда</h3><span>↗</span></div></a><a class="category-tile" href="catalog.html?category=Футболки"><img alt="Белая футболка" loading="lazy" src="tshirt.png"/><span class="tile-index">02 / ESSENTIALS</span><div><h3>Футболки</h3><span>↗</span></div></a><a class="category-tile" href="catalog.html?search=Transit"><img alt="Зелёные футболки на вешалках" loading="lazy" src="accessories.png"/><span class="tile-index">03 / DAILY WEAR</span><div><h3>Базовый слой</h3><span>↗</span></div></a></div>
 </section>
-<section class="manifesto">
-<p class="eyebrow">Saikō Swag / без лишнего шума</p>
-<h2>Меньше правил<br/><em>Больше тебя</em></h2>
-</section>
+<section class="wrap editorial"><div class="editorial-image"><img alt="Детали кожаной куртки" loading="lazy" src="jacket.png"/><span>DETAIL / 001</span></div><div class="editorial-copy"><p class="eyebrow"><i></i> 02 / THE SAIKŌ MINDSET</p><h2>Стиль — не правило.<br/><em>Это позиция.</em></h2><p>От базовых футболок до выразительной верхней одежды — собирай свой образ без чужих сценариев.</p><a class="button button-ghost" href="about.html">Узнать о бренде ↗</a></div></section>
+<section class="wrap benefits"><article><span>01 / FIT</span><h3>Свободный силуэт</h3><p>Движение без ограничений.</p></article><article><span>02 / MIX</span><h3>Сочетай по-своему</h3><p>База и акценты в одном дропе.</p></article><article><span>03 / HELP</span><h3>Нужна помощь?</h3><a href="contacts.html">Спроси о посадке ↗</a></article></section>
 </main>
 <!-- Подвал: навигация, контакты и соцсети -->
 <footer>
@@ -57,19 +45,19 @@
 <h2>Навигация</h2><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="about.html">О бренде</a><a href="contacts.html">Контакты</a>
 </div>
 <div>
-<h2>Контакты</h2><span>hello@saikoswag.store</span><span>+11111111</span><span>ул. Ниоткуда, 00</span>
+<h2>Контакты</h2><span>hello@saikoswag.store</span><span>Телефон: демо</span><span>Алматы, Казахстан</span>
 </div>
 <div>
 <h2>Социальные сети</h2><a href="https://www.instagram.com/" rel="noreferrer" target="_blank">Instagram
                     ↗</a><a href="https://www.tiktok.com/" rel="noreferrer" target="_blank">TikTok ↗</a><a href="https://t.me/" rel="noreferrer" target="_blank">Telegram ↗</a>
 </div>
 </div>
-</footer>
-<dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
-  <div class="cart-heading"><div><p class="eyebrow"><i></i> SAIKŌ / SHOPPING BAG</p><h2 id="cart-title">Твоя корзина</h2></div><button class="cart-close" type="button" aria-label="Закрыть корзину">×</button></div>
-  <div id="cart-list" class="cart-list"></div>
-  <div class="cart-summary"><div class="cart-total-line"><span>Итого</span><strong id="cart-total" aria-live="polite">0 ₸</strong></div><p class="cart-note">Демонстрационная корзина. Оплата и отправка заказа пока не подключены.</p><div class="cart-actions"><button id="cart-clear" class="cart-clear" type="button">Очистить</button><a id="cart-contact" class="button" href="contacts.html">Связаться с магазином</a></div></div>
+<div class="footer-end wrap"><strong>SAIKŌ<span>SWAG.</span></strong><div><span>INDEPENDENT STREETWEAR / KZ</span><small>© 2026 Saikō Swag · Учебный проект</small></div><a aria-label="Наверх страницы" href="#top">↑</a></div></footer>
+<dialog aria-labelledby="cart-title" class="cart-dialog" id="cart-dialog">
+<div class="cart-heading"><div><p class="eyebrow"><i></i> SAIKŌ / SHOPPING BAG</p><h2 id="cart-title">Твоя корзина</h2></div><button aria-label="Закрыть корзину" class="cart-close" type="button">×</button></div>
+<div class="cart-list" id="cart-list"></div>
+<div class="cart-summary"><div class="cart-total-line"><span>Итого</span><strong aria-live="polite" id="cart-total">0 ₸</strong></div><p class="cart-note">Демонстрационная корзина. Оплата и отправка заказа пока не подключены.</p><div class="cart-actions"><button class="cart-clear" id="cart-clear" type="button">Очистить</button><a class="button" href="contacts.html" id="cart-contact">Связаться с магазином</a></div></div>
 </dialog>
-<div id="cart-message" class="cart-sr-only" role="status"></div>
+<div class="cart-sr-only" id="cart-message" role="status"></div>
 </body>
 </html>

@@ -33,3 +33,6 @@
 .cart-sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 @media(max-width:767px) { .bar { gap:7px; } .cart-toggle { padding:0 7px; gap:4px; } .cart-dialog { padding:16px; } }
 @media(max-width:480px) { .cart-item { grid-template-columns:58px minmax(0,1fr); gap:10px; } .cart-image { width:58px; height:80px; grid-row:span 2; } .cart-subtotal { grid-column:2; } .cart-actions .button { padding:0 10px; } }
+
+/* Keep the purchase button interactive. */
+.cart-add, #modal-add-cart { position: relative; cursor: pointer; pointer-events: auto; }

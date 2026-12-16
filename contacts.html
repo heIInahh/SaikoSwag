@@ -12,13 +12,13 @@
 <link href="common.css" rel="stylesheet"/>
 <!-- Стили текущей страницы -->
 <link href="contacts.css" rel="stylesheet"/>
-<script defer src="./js/common.js"></script><script defer src="./js/cart.js"></script><script defer src="./js/contacts.js"></script><link href="./interactions.css" rel="stylesheet"/><link href="./cart.css" rel="stylesheet"/></head>
-<body>
+<script defer="" src="./js/common.js?v=3"></script><script defer="" src="./js/cart.js?v=3"></script><script defer="" src="./js/contacts.js?v=3"></script><link href="./interactions.css" rel="stylesheet"/><link href="./cart.css?v=2" rel="stylesheet"/><link href="./design.css?v=3" rel="stylesheet"/></head>
+<body id="top">
 <!-- Шапка с логотипом и навигацией -->
-<header class="site-header">
-<div class="bar"><a aria-label="Saikō Swag — главная" class="logo" href="index.html"><span aria-hidden="true" class="logo-s">S</span><span aria-hidden="true" class="logo-words"><span>aikō</span><span>wag</span></span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню" class="burger" type="button"><b></b><b></b></button>
-<nav aria-label="Основная навигация" id="site-nav"><a class="" href="index.html">Главная</a><a class="" href="catalog.html">Каталог</a><a class="" href="about.html">О бренде</a><a aria-current="page" class="current" href="contacts.html">Контакты</a></nav><button aria-label="Переключить тему" class="theme-toggle" type="button">Dark</button><button class="cart-toggle" type="button" aria-label="Корзина: 0 шт." aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l2.4 12h12.2L22 6H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span id="cart-count">0</span></button>
-</div>
+<header class="site-header"><div class="topline"><div class="wrap"><span><i></i> SAIKŌ SWAG / ALMATY, KZ</span><span>DROP 07 <b>·</b> STREETWEAR 2026</span></div></div>
+<div class="bar"><a aria-label="Saikō Swag — главная" class="logo" href="index.html"><span aria-hidden="true" class="logo-s">S</span><span aria-hidden="true" class="logo-words"><span>aikō</span><span>wag</span></span></a>
+<nav aria-label="Основная навигация" id="site-nav"><a class="" href="index.html">Главная</a><a class="" href="catalog.html">Каталог</a><a class="" href="about.html">О бренде</a><a aria-current="page" class="current" href="contacts.html">Контакты</a></nav>
+<div class="header-actions"><button aria-label="Переключить тему" class="theme-toggle" type="button">Dark</button><button aria-haspopup="dialog" aria-label="Корзина: 0 шт." class="cart-toggle" type="button"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="19"><path d="M3 3h2l2.4 12h12.2L22 6H6"></path><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle></svg><span id="cart-count">0</span></button><button aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню" class="burger" type="button"><b></b><b></b></button></div></div>
 </header>
 <!-- Основное содержимое текущей страницы. -->
 <main>
@@ -38,22 +38,22 @@
 </article>
 <article><small>02 / PHONE</small>
 <h2>Позвони нам</h2>
-<p class="contact-data">+11111111</p>
+<p class="contact-data">Демонстрационный номер</p>
 <p>Ежедневно, 10:00–19:00</p>
 </article>
 <article><small>03 / SHOWROOM</small>
 <h2>Загляни в гости</h2>
-<p>ул. Ниоткуда, 00<br/>Подъезд 0, этаж 404</p>
+<p>Алматы, Казахстан<br/>Адрес шоурума не указан</p>
 </article>
 </div>
 </section>
-<section class="message-section"><div><p class="eyebrow">Напиши нам / 04</p><h2>Твой <em>вопрос</em></h2><p class="muted">Оставь контакты и расскажи, чем помочь.</p></div><form id="contact-form" novalidate=""><label for="name">Имя</label><input aria-describedby="name-error" id="name" name="name" placeholder="Твоё имя" required=""/><small class="field-error" id="name-error"></small><label for="email">Email</label><input aria-describedby="email-error" id="email" name="email" placeholder="name@mail.kz" required="" type="email"/><small class="field-error" id="email-error"></small><label for="topic">Тема обращения</label><select aria-describedby="topic-error" id="topic" name="topic" required=""><option value="">Выбери тему</option><option>Размер и посадка</option><option>Заказ и доставка</option><option>Посещение шоурума</option><option>Другое</option></select><small class="field-error" id="topic-error"></small><label for="message">Сообщение</label><textarea aria-describedby="message-error" id="message" maxlength="300" name="message" placeholder="Минимум 10 символов" required="" rows="5"></textarea><small class="field-error" id="message-error"></small><button class="button" type="submit">Отправить вопрос →</button><p id="form-status" role="status"></p></form></section><section class="visit">
+<section class="message-section"><div><p class="eyebrow">Напиши нам / 04</p><h2>Твой <em>вопрос</em></h2><p class="muted">Оставь контакты и расскажи, чем помочь.</p><div class="form-aside"><span>SAIKŌ / SUPPORT</span><h3>Размер. Стиль. Заказ.</h3><p>Выбери тему обращения в форме. Это демонстрационная форма: сообщения не отправляются на сервер.</p></div></div><form id="contact-form" novalidate=""><label for="name">Имя</label><input aria-describedby="name-error" id="name" name="name" placeholder="Твоё имя" required=""/><small class="field-error" id="name-error"></small><label for="email">Email</label><input aria-describedby="email-error" id="email" name="email" placeholder="name@mail.kz" required="" type="email"/><small class="field-error" id="email-error"></small><label for="topic">Тема обращения</label><select aria-describedby="topic-error" id="topic" name="topic" required=""><option value="">Выбери тему</option><option>Размер и посадка</option><option>Заказ и доставка</option><option>Посещение шоурума</option><option>Другое</option></select><small class="field-error" id="topic-error"></small><label for="message">Сообщение</label><textarea aria-describedby="message-error" id="message" maxlength="300" name="message" placeholder="Минимум 10 символов" required="" rows="5"></textarea><small class="field-error" id="message-error"></small><button class="button" type="submit">Отправить вопрос →</button><p id="form-status" role="status"></p></form></section><section class="visit">
 <div>
 <p class="eyebrow">Место встречи</p>
 <h2>До скорой <em>встречи</em></h2>
 </div>
 <p><small>ШОУРУМ</small><br/>Пн — Вс<br/>11:00 — 20:00</p>
-</section>
+<a class="button button-ghost" href="catalog.html">Вернуться к коллекции ↗</a></section>
 </div>
 </main>
 <!-- Подвал: навигация, контакты и соцсети -->
@@ -66,19 +66,19 @@
 <h2>Навигация</h2><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="about.html">О бренде</a><a href="contacts.html">Контакты</a>
 </div>
 <div>
-<h2>Контакты</h2><span>hello@saikoswag.store</span><span>+11111111</span><span>ул. Ниоткуда, 00</span>
+<h2>Контакты</h2><span>hello@saikoswag.store</span><span>Телефон: демо</span><span>Алматы, Казахстан</span>
 </div>
 <div>
 <h2>Социальные сети</h2><a href="https://www.instagram.com/" rel="noreferrer" target="_blank">Instagram
                     ↗</a><a href="https://www.tiktok.com/" rel="noreferrer" target="_blank">TikTok ↗</a><a href="https://t.me/" rel="noreferrer" target="_blank">Telegram ↗</a>
 </div>
 </div>
-</footer>
-<dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
-  <div class="cart-heading"><div><p class="eyebrow"><i></i> SAIKŌ / SHOPPING BAG</p><h2 id="cart-title">Твоя корзина</h2></div><button class="cart-close" type="button" aria-label="Закрыть корзину">×</button></div>
-  <div id="cart-list" class="cart-list"></div>
-  <div class="cart-summary"><div class="cart-total-line"><span>Итого</span><strong id="cart-total" aria-live="polite">0 ₸</strong></div><p class="cart-note">Демонстрационная корзина. Оплата и отправка заказа пока не подключены.</p><div class="cart-actions"><button id="cart-clear" class="cart-clear" type="button">Очистить</button><a id="cart-contact" class="button" href="contacts.html">Связаться с магазином</a></div></div>
+<div class="footer-end wrap"><strong>SAIKŌ<span>SWAG.</span></strong><div><span>INDEPENDENT STREETWEAR / KZ</span><small>© 2026 Saikō Swag · Учебный проект</small></div><a aria-label="Наверх страницы" href="#top">↑</a></div></footer>
+<dialog aria-labelledby="cart-title" class="cart-dialog" id="cart-dialog">
+<div class="cart-heading"><div><p class="eyebrow"><i></i> SAIKŌ / SHOPPING BAG</p><h2 id="cart-title">Твоя корзина</h2></div><button aria-label="Закрыть корзину" class="cart-close" type="button">×</button></div>
+<div class="cart-list" id="cart-list"></div>
+<div class="cart-summary"><div class="cart-total-line"><span>Итого</span><strong aria-live="polite" id="cart-total">0 ₸</strong></div><p class="cart-note">Демонстрационная корзина. Оплата и отправка заказа пока не подключены.</p><div class="cart-actions"><button class="cart-clear" id="cart-clear" type="button">Очистить</button><a class="button" href="contacts.html" id="cart-contact">Связаться с магазином</a></div></div>
 </dialog>
-<div id="cart-message" class="cart-sr-only" role="status"></div>
+<div class="cart-sr-only" id="cart-message" role="status"></div>
 </body>
 </html>
