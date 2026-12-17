@@ -88,3 +88,9 @@ async function loadProducts() {
   renderCards();
 }
 loadProducts();
+document.querySelector('#reset-filters').addEventListener('click', () => {
+  search.value = '';
+  category.value = 'all';
+  sort.value = 'default';
+  renderCards();
+});
