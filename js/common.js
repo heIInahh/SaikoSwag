@@ -22,7 +22,56 @@ function applyTheme(theme) {
   document.body.classList.toggle('light-theme', currentTheme === 'light');
   document.body.classList.toggle('vice-theme', currentTheme === 'vice');
   const index = themes.indexOf(currentTheme);
-  themeButton.textContent = themeNames[index];
+  const icons = {
+  dark: `
+    <path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
+    <path d="M17 3v6m-3-3h6"/>
+  `,
+
+  light: `
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v3m0 14v3M2 12h3m14 0h3
+    M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>
+  `,
+
+  vice: `
+    <path d="M2 20h20M8 20Q12 14 10 7
+    M3 9Q5 4 10 7Q7 1 3 4
+    M10 7Q15 1 19 5
+    M10 7Q16 6 17 11
+    M10 7Q6 8 6 13
+    M14 17h8
+    M15 14a3 3 0 0 1 6 0"/>
+  `
+};
+
+Object.assign(themeButton.style, {
+  display: 'grid',
+  placeItems: 'center',
+  width: '41px',
+  minWidth: '41px',
+  padding: '0',
+  color: currentTheme === 'vice'
+    ? '#281133'
+    : 'var(--accent)'
+});
+
+themeButton.innerHTML = `
+  <svg
+    aria-hidden="true"
+    width="23"
+    height="23"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+
+    ${icons[currentTheme]}
+
+  </svg>
+`;
   themeButton.setAttribute('aria-label', 'Тема: ' + themeNames[index] + '. Переключить');
   themeButton.title = 'Следующая тема: ' + themeNames[(index + 1) % themes.length];
   const meta = document.querySelector('meta[name="theme-color"]');
