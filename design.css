@@ -18,3 +18,39 @@ footer{background:var(--panel)}.foot{padding:28px 0;gap:20px}.foot .logo-s{color
 @media(max-width:1000px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{gap:14px}.hero-copy{padding:25px}.hero-photo{min-height:390px}.catalog-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.category-tile{min-height:220px}}
 @media(max-width:767px){.wrap,.bar{width:94%}.bar{min-height:60px;gap:8px}.header-actions{gap:6px}nav{background:var(--panel);border:1px solid var(--line);border-radius:0 0 12px 12px;padding:12px;box-shadow:var(--shadow);z-index:7}nav.open{display:flex}.burger{display:flex;width:37px}.theme-toggle{min-width:51px;padding:0 7px}.topline{font-size:.56rem;letter-spacing:.045em}.hero{grid-template-columns:1fr;padding:15px 0}.hero-copy{padding:24px}.hero h1{font-size:clamp(2.65rem,9vw,4.8rem)}.hero-photo{min-height:0;aspect-ratio:1.05}.hero-stats{margin-top:23px}.ticker .wrap{gap:6px}.ticker .wrap span:last-child,.ticker .wrap b:nth-last-child(2){display:none}.categories{padding:24px 0 16px}.section-title{align-items:flex-start;gap:8px}.section-link{font-size:.7rem}.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category-tile{min-height:0;aspect-ratio:.9}.category-tile:last-child{grid-column:1/-1;aspect-ratio:2.3}.category-tile>div{left:11px;right:11px;bottom:11px}.category-tile>div span{width:32px;height:32px}.category-tile .tile-index{left:8px;top:8px;font-size:.55rem;padding:5px}.editorial{grid-template-columns:1fr}.editorial-image{min-height:190px}.benefits{grid-template-columns:1fr;gap:8px}.benefits article{padding:14px}.page{padding-top:15px;padding-bottom:18px}.catalog-head,.contact-head{padding:22px;gap:15px}.catalog-head>p{flex:1 1 60%}.count{padding:7px 10px;font-size:1.9rem}.count small{font-size:.58rem}.products{padding:22px 0}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-img{aspect-ratio:.82;height:auto}.product-line{padding:10px 9px 0}.product-line h3{font-size:.9rem}.product-line>b{font-size:1rem}.product-card .cart-add{margin:10px 8px 9px;padding:0 7px;min-height:39px;font-size:.75rem}.product-img .product-tag,.product-img .product-view{font-size:.55rem;padding:5px 6px}.product-tag{left:6px;top:6px}.product-view{right:6px;bottom:6px}.catalog-tools{padding:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-tools label:first-child{grid-column:1/-1}.catalog-tools #reset-filters{grid-column:1/-1;min-height:38px}.catalog-cta{padding:20px}.story{grid-template-columns:1fr}.story figure{min-height:0;aspect-ratio:1.2}.contact-options{grid-template-columns:1fr}.contact-options article{padding:16px}.visit{padding:18px}.foot{gap:20px 12px}.foot>div{min-width:0;overflow-wrap:anywhere}.footer-end{flex-wrap:wrap}.footer-end>div{flex:1}.footer-end>a{flex-shrink:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+/* Обновленный логотип SAIKŌ SWAG */
+
+.bar .logo,
+.foot .logo {
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.bar .logo-s,
+.foot .logo-s {
+  font-size: 62px;
+  line-height: 1;
+}
+
+.logo .logo-words {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.97;
+}
+
+.logo .logo-words span {
+  font-size: inherit;
+}
+
+/* Мобильная версия */
+
+@media (max-width: 767px) {
+  .bar .logo-s {
+    font-size: 52px;
+  }
+
+  .bar .logo-words {
+    font-size: 18px;
+  }
+}
