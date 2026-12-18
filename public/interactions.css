@@ -1,0 +1,57 @@
+/* Midterm 2 controls, matching the original streetwear style. */
+body.light-theme { --bg:#f7f5fa; --panel:#fff; --line:#dcd5e5; --text:#201827; --muted:#62596c; --accent:#8526c4; color-scheme:light; }
+body { color-scheme:dark; }
+button,input,select,textarea { font:inherit; }
+button { cursor:pointer; }
+.burger,.theme-toggle { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; flex-shrink:0; }
+.burger b { background:var(--text); }
+.theme-toggle { width:40px; height:40px; font-size:1.35rem; }
+.theme-toggle:hover,.burger:hover { border-color:var(--accent); }
+@media(max-width:767px) { .bar { gap:10px; } .bar .logo { margin-right:auto; } nav.open { display:flex; } }
+.catalog-tools { display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px; margin-bottom:12px; }
+.catalog-tools label,.message-section label { display:grid; gap:5px; color:var(--muted); font-size:.8rem; }
+input,select,textarea { width:100%; min-width:0; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:11px 12px; }
+input:focus,select:focus,textarea:focus { outline:2px solid var(--accent); outline-offset:1px; }
+.catalog-status { color:var(--muted); font-size:.85rem; margin:0 0 18px; }
+.product-img { width:100%; padding:0; border:1px solid var(--line); text-align:left; }
+.product-img img { transition:transform .25s; }
+.product-img:hover img { transform:scale(1.04); }
+.product-modal { position:fixed; inset:0; margin:auto; width:min(90vw,440px); max-height:90vh; overflow:auto; padding:22px; border:1px solid var(--line); border-radius:14px; color:var(--text); background:var(--panel); }
+.product-modal::backdrop { background:#000a; }
+.product-modal img { height:260px; border-radius:8px; margin-bottom:15px; }
+.product-modal p { color:var(--muted); margin:8px 0; }
+.product-modal strong { display:block; margin-bottom:15px; color:var(--accent); }
+.modal-close { position:absolute; right:28px; top:28px; width:36px; height:36px; border:1px solid var(--line); border-radius:50%; background:var(--bg); color:var(--text); font-size:23px; }
+.message-section { display:grid; grid-template-columns:1fr 1.2fr; gap:32px; padding:28px; margin-bottom:40px; border:1px solid var(--line); background:var(--panel); border-radius:12px; }
+.message-section form { display:grid; gap:8px; min-width:0; }
+.message-section textarea { resize:vertical; }
+.field-error { color:#e66d86; min-height:0; font-size:.78rem; }
+.light-theme .field-error { color:#b51c48; }
+[aria-invalid="true"] { border-color:#e66d86; }
+#form-status { color:var(--accent); font-size:.85rem; }
+.message-section .button { border:0; justify-self:start; }
+@media(max-width:767px) { .catalog-tools,.message-section { grid-template-columns:1fr; } .message-section { padding:18px; gap:20px; } .product-img { height:200px; } }
+
+/* Vice City: a sunset-inspired third theme, with no external assets. */
+.theme-toggle { width:auto; min-width:56px; padding:0 10px; font-size:.75rem; font-weight:700; white-space:nowrap; }
+.light-theme .button-ghost { color:var(--accent); }
+body.vice-theme {
+  --bg:#210f35; --panel:#321a48; --line:#66385f; --text:#fff1e7;
+  --muted:#e5bad8; --accent:#ff91be;
+  background:radial-gradient(ellipse at 90% 0%,#783555 0%,transparent 48%),radial-gradient(ellipse at 0% 50%,#24385c 0%,transparent 55%),#210f35;
+  background-attachment:fixed;
+}
+.vice-theme .site-header { background:#210f35ee; border-bottom:1px solid #ff91be66; backdrop-filter:blur(14px); }
+.vice-theme .logo-s,.vice-theme h1 em,.vice-theme .manifesto h2 em {
+  background:linear-gradient(120deg,#ffe09a,#ff89a8 50%,#b79aff); color:transparent; background-clip:text;
+}
+.vice-theme .button:not(.button-ghost) { background:linear-gradient(110deg,#ffd18a,#ff8cba); color:#281133; border-color:transparent; box-shadow:0 5px 24px #ff78b332; }
+.vice-theme .button-ghost { color:#ffe0f0; }
+.vice-theme .theme-toggle { background:linear-gradient(120deg,#ffd18a,#ff8cba); color:#281133; border-color:transparent; }
+.vice-theme .hero-photo { position:relative; border:1px solid #ff91be80; border-radius:12px; box-shadow:0 12px 50px #ff78b326; }
+.vice-theme .hero-photo::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(145deg,#ffb66b33,transparent 45%,#b44dff33); }
+.vice-theme .manifesto,.vice-theme .catalog-cta { background:linear-gradient(120deg,#482053,#663453 60%,#344768); }
+.vice-theme .product-img,.vice-theme .cat-image { border-radius:10px; border:1px solid #ff91be55; overflow:hidden; }
+.vice-theme .product-img:hover { border-color:#ffd18a; }
+.vice-theme nav a.current { background:#66385f; }
+@media(max-width:767px) { .theme-toggle { min-width:52px; } }

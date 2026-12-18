@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Администрирование — Saikō Swag</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="interactions.css">
+<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="admin.css">
+<script defer src="js/admin.js"></script>
+<link rel="icon" href="favicon.ico"></head>
+<body class="admin">
+<header class="admin-header"><div class="wrap">
+<a class="admin-logo" href="index.html">SAIKŌ<span> / SWAG</span></a>
+<a class="button button-ghost" href="catalog.html">Открыть магазин ↗</a>
+</div></header>
+<main class="wrap admin-main">
+<div class="admin-title"><div><p class="eyebrow"><i></i> УПРАВЛЕНИЕ МАГАЗИНОМ</p><h1>Админ-<em>панель.</em></h1><p>Управление коллекцией и обращениями посетителей.</p></div><button class="button button-ghost" id="admin-refresh" type="button">Обновить ↻</button></div>
+<div class="admin-stats"><div><small>Товары в каталоге</small><strong id="product-count">—</strong></div><div><small>Обращения</small><strong id="message-count">—</strong></div></div>
+<div class="admin-layout">
+<section class="admin-panel"><h2>Добавить товар</h2>
+<form id="admin-form" novalidate>
+<label for="product-name">Название</label><input id="product-name" name="name" required maxlength="100" placeholder="Футболка New Drop">
+<label for="product-category">Категория</label><select id="product-category" name="category"><option>Футболки</option><option>Верхняя одежда</option><option>Брюки</option><option>Аксессуары</option></select>
+<label for="product-description">Описание</label><textarea id="product-description" name="description" rows="3" maxlength="500" required placeholder="Цвет / материал / крой"></textarea>
+<label for="product-price">Цена, ₸</label><input id="product-price" name="price" type="number" min="1" step="1" max="2147483647" required placeholder="19900">
+<label for="product-image">Изображение</label><select id="product-image" name="image">
+<option value="tshirt.png">Белая футболка</option><option value="products/static.jpg">Чёрная футболка</option><option value="accessories.png">Зелёная футболка</option><option value="jacket.png">Кожаная куртка</option><option value="products/after-hours.jpg">Брюки карго</option><option value="products/frequency.jpg">Кепка</option></select>
+<button class="button" type="submit">Добавить в коллекцию +</button>
+<p id="add-status" role="status"></p>
+</form>
+</section>
+<section class="admin-panel"><h2>Коллекция</h2><p id="products-status" role="status">Загрузка…</p><div id="admin-products" class="admin-list"></div></section>
+</div>
+<section class="admin-panel messages-panel"><h2>Обращения посетителей</h2><p id="messages-status" role="status">Загрузка…</p><div id="admin-messages" class="message-list"></div></section>
+</main>
+</body></html>
