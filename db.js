@@ -1,12 +1,8 @@
 const { Pool } = require('pg');
-
-// Week 14: keep connections open and read credentials from .env.
-const pool = new Pool({
-  host: process.env.PGHOST,
-  port: Number(process.env.PGPORT),
-  user: process.env.PGUSER,
+module.exports = new Pool({
+  host: process.env.PGHOST || 'localhost',
+  port: Number(process.env.PGPORT) || 5432,
+  user: process.env.PGUSER || 'postgres',
   password: process.env.PGPASSWORD,
-  database: process.env.PGDATABASE
+  database: process.env.PGDATABASE || 'saiko_swag'
 });
-
-module.exports = pool;
