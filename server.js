@@ -2,8 +2,39 @@ require('dotenv').config();
 const express = require('express');
 const path = require('path');
 const fs = require('fs');
+const crypto = require('crypto');
 const pool = require('./db');
 const app = express();
+app.disable('x-powered-by');
+
+// Keep local mode unchanged. On Render, admin credentials are mandatory.
+const publicMode = process.env.RENDER === 'true' ||
+  process.env.PUBLIC_DEPLOY === 'true' || process.env.NODE_ENV === 'production';
+const adminUser = process.env.ADMIN_USER || 'admin';
+const adminPassword = process.env.ADMIN_PASSWORD || '';
+const adminEnabled = adminPassword.length >= 12;
+const digest = value => crypto.createHash('sha256').update(value, 'utf8').digest();
+const secureEqual = (left, right) => crypto.timingSafeEqual(digest(left), digest(right));
+
+function requireAdmin(req, res, next) {
+  res.set('Cache-Control', 'no-store');
+  if (!publicMode && !adminPassword) return next();
+  if (!adminEnabled) return res.status(503).json({ error: 'Админ-панель не настроена.' });
+  const header = req.get('Authorization') || '';
+  const match = /^Basic ([A-Za-z0-9+/=]+)$/i.exec(header);
+  if (match) {
+    const decoded = Buffer.from(match[1], 'base64').toString('utf8');
+    const separator = decoded.indexOf(':');
+    if (separator >= 0) {
+      const userOK = secureEqual(decoded.slice(0, separator), adminUser);
+      const passwordOK = secureEqual(decoded.slice(separator + 1), adminPassword);
+      if (userOK && passwordOK) return next();
+    }
+  }
+  res.set('WWW-Authenticate', 'Basic realm="Saiko Swag Admin", charset="UTF-8"');
+  return res.status(401).json({ error: 'Требуется вход администратора.' });
+}
+
 app.use(express.json({ limit: '16kb' }));
 
 const categories = ['Верхняя одежда', 'Футболки', 'Брюки', 'Аксессуары'];
@@ -21,7 +52,7 @@ app.get('/api/products', route(async (req, res) => {
 }));
 
 // 2. Validate and insert a product.
-app.post('/api/products', route(async (req, res) => {
+app.post('/api/products', requireAdmin, route(async (req, res) => {
   const body = req.body || {};
   const name = clean(body.name), category = clean(body.category);
   const description = clean(body.description), image = clean(body.image);
@@ -42,7 +73,7 @@ app.post('/api/products', route(async (req, res) => {
 }));
 
 // 3. Delete a product by its id.
-app.delete('/api/products/:id', route(async (req, res) => {
+app.delete('/api/products/:id', requireAdmin, route(async (req, res) => {
   const id = Number(req.params.id);
   if (!Number.isInteger(id) || id < 1 || id > 2147483647) return res.status(404).json({ error: 'Товар не найден.' });
   const result = await pool.query('DELETE FROM items WHERE id = $1 RETURNING id', [id]);
@@ -69,12 +100,24 @@ app.post('/api/messages', route(async (req, res) => {
 }));
 
 // 5. Read visitor messages for the local admin page.
-app.get('/api/messages', route(async (req, res) => {
+app.get('/api/messages', requireAdmin, route(async (req, res) => {
   const result = await pool.query('SELECT id,name,email,topic,message,created_at FROM requests ORDER BY created_at DESC,id DESC');
   res.json(result.rows);
 }));
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'Маршрут не найден.' }));
+// Protect admin HTML before static serving, including encoded path variants.
+app.use((req, res, next) => {
+  let pathname;
+  try {
+    pathname = path.posix.normalize(decodeURIComponent(req.path).split('\\').join('/'))
+      .replace(/\/$/, '').toLowerCase();
+  } catch {
+    return res.status(400).json({ error: 'Некорректный путь.' });
+  }
+  if (pathname === '/admin.html') return requireAdmin(req, res, next);
+  next();
+});
 app.use(express.static(path.join(__dirname, 'public'), { dotfiles: 'deny' }));
 app.use((error, req, res, next) => {
   if (error.type === 'entity.parse.failed') return res.status(400).json({ error: 'Некорректный JSON.' });
@@ -85,9 +128,16 @@ app.use((error, req, res, next) => {
 
 async function start() {
   try {
+    if ((publicMode || adminPassword) && !adminEnabled) {
+      throw new Error('Set ADMIN_PASSWORD to a strong password of at least 12 characters.');
+    }
+    if (publicMode && !process.env.DATABASE_URL) {
+      throw new Error('Set DATABASE_URL to the Internal Database URL from Render.');
+    }
     await pool.query('SELECT 1');
     const port = Number(process.env.PORT) || 3000;
-    app.listen(port, '127.0.0.1', () => console.log('Saikō Swag: http://localhost:' + port));
+    const host = publicMode ? '0.0.0.0' : '127.0.0.1';
+    app.listen(port, host, () => console.log('Saikō Swag listening on port ' + port));
   } catch (error) {
     console.error('Cannot connect to PostgreSQL:', error.message);
     await pool.end();
