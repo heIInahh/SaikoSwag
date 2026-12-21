@@ -5,7 +5,6 @@ Saikō Swag is a streetwear store concept created for Fundamentals of Web Techno
 ## Team
 
 | Member | Midterm 2 responsibility (from original README) | 
-|---|---|---|
 | Ruslan | Burger menu, product details modal | Admin page and product routes, Database, Back-End |
 | Miras | Catalog cards, search, filter, sorting | Front-End |
 | Adal | Persistent themes, form validation | Contact form, server validation and messages |
